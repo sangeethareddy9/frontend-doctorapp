@@ -1,85 +1,97 @@
-import { useEffect } from "react"
-import { useState } from "react"
-import Doctorcard from "./Doctorcard"
+import { useEffect, useState } from "react";
+import Doctorcard from "./Doctorcard";
+import axios from "axios";
 
+function Home({ newdoctor, handleupdate }) {
+  const [doctors, setDoctors] = useState([]);
+  const [search, setSearch] = useState("");
+  const [specialization, setSpecialization] = useState("");
 
-function Home({newdoctor}) {
+  async function fetchdata() {
+    try {
+      const response = await fetch(
+        "https://doc-back.onrender.com/doctors"
+      );
 
-    let [doctors,setDoctors]=useState([])
-    let [search,setSearch]=useState('')
-    let [specialization,setSpecialization]=useState('')
+      const finaldata = await response.json();
 
-     function fetchdata(){
-      
-     let data = [
-                {
-                    id: 1,
-                    name: "Teja",
-                    age: 26,
-                    gender: "Male",
-                    specialization: "Muscles",
-                    salary: 7000000
-                },
-                {
-                    id: 2,
-                    name: "Sam",
-                    age: 26,
-                    gender: "Male",
-                    specialization: "Bones",
-                    salary: 4000000
-                },
-                {
-                    id: 3,
-                    name: "Anu",
-                    age: 25,
-                    gender: "Female",
-                    specialization: "Heart",
-                    salary: 5000000
-                }
-            ]
-         
-            setDoctors(data)
+      setDoctors(finaldata);
+    } catch (error) {
+      console.log(error);
+    }
+  }
 
-     }
-    useEffect(()=>{
-    fetchdata()
-    },[])
+  useEffect(() => {
+    fetchdata();
+  }, []);
 
-    useEffect(()=>{
-        if(newdoctor){
-            setDoctors((prev)=>[...prev,newdoctor])
-        }
-        console.log(search,specialization)
+  useEffect(() => {
+    fetchdata();
+  }, [newdoctor]);
 
-    },[newdoctor])
+  const filterdata = doctors.filter((val) => {
+    return (
+      val.name.toLowerCase().includes(search.toLowerCase()) &&
+      (specialization === "" ||
+        specialization === val.specialization)
+    );
+  });
 
-    const filterdata=doctors.filter((val)=>{
-        console.log()
-        return (val.name.toLowerCase().includes(search)
-        &&
-        (specialization=="" || specialization==val.specialization)
-    )
-    })
+  async function deletedoctor(id) {
+    try {
+      await axios.delete(
+        `https://doc-back.onrender.com/doctors/${id}`
+      );
+
+      fetchdata();
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   return (
-   <div>
-    <div className='filters'>
-    <input type="text" value={search} placeholder='search your doctor'
-    onChange={(e)=>setSearch(e.target.value)}  className='textfield'/>
+    <div>
+      <div className="filters">
+        <input
+          type="text"
+          value={search}
+          placeholder="Search your doctor"
+          className="textfield"
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
-    <select name="" id="" value={specialization}
-    onChange={(e)=>setSpecialization(e.target.value)}>
-        <option value="Muslces">muscles</option>
-        <option value="Heart">heart</option>
-        <option value="Bones">bones</option>
-    </select>
+        <select
+          value={specialization}
+          onChange={(e) =>
+            setSpecialization(e.target.value)
+          }
+        >
+          <option value="">All Specializations</option>
+          <option value="Muscles">Muscles</option>
+          <option value="Heart">Heart</option>
+          <option value="Bones">Bones</option>
+        </select>
+      </div>
+
+      <div className="doctorcontainer">
+        {filterdata.length > 0 ? (
+          filterdata.map((val) => (
+            <Doctorcard
+              key={val.id}
+              id={val.id}
+              name={val.name}
+              gender={val.gender}
+              specialization={val.specialization}
+              deletedoctor={deletedoctor}
+              handleupdate={handleupdate}
+            />
+          ))
+        ) : (
+          <h2>No Doctors Found</h2>
+        )}
+      </div>
     </div>
-     <div  className='doctorcontainer'>
-        {filterdata.length>0?filterdata.map((val)=>(
-            <Doctorcard key={val.id} name={val.name} gender={val.gender} specialization={val.specialization}/>
-        )): <h2>no doctors found</h2>}
-    </div>
-   </div>
-  )
+  );
 }
 
-export default Home
+export default Home;

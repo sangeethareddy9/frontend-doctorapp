@@ -1,0 +1,96 @@
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:rgb(87, 4, 164);
+    color:white;
+}
+
+nav h3{
+    display:flex;
+    gap:15px;
+}
+
+nav button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Section */
+section{
+    display:flex;
+    padding:40px;
+    background:rgb(87, 4, 164);
+    color:white;
+    align-items:center;
+}
+
+section > div{
+    flex-basis:50%;
+}
+
+img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Filters */
+.filters{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:20px;
+}
+
+/* Doctor Cards */
+.doctorcard{
+    border:1px solid black;
+    border-radius:10px;
+    padding:20px;
+    text-align:center;
+}
+
+.doctorcard button{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    cursor:pointer;
+}
+
+/* Doctor Grid */
+.doctorcontainer{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    padding:20px;
+}
+
+/* Form */
+.formcontainer{
+    border:2px solid black;
+    width:70%;
+    margin:auto;
+    padding:30px;
+    border-radius:10px;
+}
+
+.textfield{
+    display:block;
+    width:90%;
+    padding:10px;
+    margin:20px auto;
+}
+
+/* Footer */
+.footer{
+    background:rgb(87, 4, 164);
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:20px;
+}

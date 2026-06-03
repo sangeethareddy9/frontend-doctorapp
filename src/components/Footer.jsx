@@ -2,7 +2,10 @@ import './styles.css'
 
 function Footer() {
   return (
-    <div>Footer</div>
+    <footer className="footer">
+      <h3>Doctor Management System</h3>
+      <p>© 2026 All Rights Reserved</p>
+    </footer>
   )
 }
 
